@@ -293,6 +293,24 @@
       font-family: var(--mono); font-size: 0.8rem; pointer-events: none;
     }
     .cv-toast::before { content: "> "; color: #7fa0ff; }
+    .side { position: relative; }
+    .cv-boot {
+      position: absolute; inset: 0; z-index: 2; padding: 2.6rem 1.2rem;
+      background: #03081a; color: #5ef2c2; font-family: var(--mono); font-size: 0.76rem; line-height: 1.7;
+    }
+    .cv-dialog { position: fixed; inset: 0; z-index: 450; display: grid; place-items: center; background: rgba(6, 13, 36, 0.45); }
+    .cv-dialog-box {
+      width: min(360px, calc(100vw - 2rem)); padding: 1.2rem 1.3rem 1.1rem;
+      background: #0b1535; color: #dfe5ff; border: 1px solid #5ef2c2; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      font-size: 0.88rem;
+    }
+    .cv-dialog-title { font-family: var(--pixel); color: #5ef2c2; margin-bottom: 0.5rem; }
+    .cv-dialog-btns { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+    .cv-dialog-btns button {
+      padding: 0.3rem 0.8rem; cursor: pointer; font-family: var(--mono); font-size: 0.76rem;
+      background: none; color: #5ef2c2; border: 1px solid #5ef2c2;
+    }
+    .cv-dialog-btns button:hover, .cv-dialog-btns button:focus-visible { background: #5ef2c2; color: #03081a; outline: none; }
     @media (min-width: 1001px) {
       .layout.flip { grid-template-columns: var(--side-w) minmax(0, 1fr); }
       .layout.flip > section { grid-column: 2; }
@@ -1164,9 +1182,92 @@
       };
   }
 
+  // Gag 4: the close button runs away from the cursor for a few seconds.
+  function runaway() {
+    const dot = side.querySelector('.dot-close');
+    dot.style.transition = 'transform 0.15s ease-out';
+    function flee(e) {
+      const r = dot.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      if (dx * dx + dy * dy > 55 * 55) return;
+      dot.style.transform = `translate(${20 + Math.random() * 150}px, ${-4 + Math.random() * 8}px)`;
+    }
+    document.addEventListener('pointermove', flee);
+    toast('catch me if you can');
+    setTimeout(() => {
+      document.removeEventListener('pointermove', flee);
+      dot.style.transform = '';
+    }, 4500);
+  }
+
+  // Gag 5: closing spawns a second instance.
+  function copy() {
+    document.querySelectorAll('.cv-copy').forEach(c => c.remove());
+    const r = side.getBoundingClientRect();
+    const c = side.cloneNode(true);
+    c.removeAttribute('id');
+    c.removeAttribute('tabindex');
+    c.classList.remove('min', 'max');
+    c.classList.add('cv-copy');
+    c.querySelectorAll('.side-full, .side-open').forEach(n => n.remove());
+    c.querySelector('.side-title').textContent = '~/cv (copy)';
+    c.querySelectorAll('.dot').forEach(d => { d.dataset.act = 'copyclose'; });
+    c.style.cssText = `position:fixed;z-index:350;margin:0;left:${Math.min(r.left + 32, innerWidth - r.width - 8)}px;` +
+      `top:${Math.max(72, r.top + 32)}px;width:${r.width}px;max-height:70vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.45);`;
+    document.body.appendChild(c);
+    if (!reduce) c.animate([{ transform: 'scale(0.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    toast('spawned ~/cv (copy). now there are two of us.');
+  }
+
+  // Gag 6: fake shutdown, then reboot.
+  function reboot() {
+    const o = document.createElement('div');
+    o.className = 'cv-boot';
+    side.appendChild(o);
+    const lines = ['[ ok ] stopping cv.service', '[ ok ] unmounting ~/cv/publications', '[ ok ] saving 9 papers to disk',
+                   '[ ok ] powering off', '', 'just kidding. rebooting cv...'];
+    lines.forEach((l, i) => setTimeout(() => { o.insertAdjacentHTML('beforeend', `<div>${l || '&nbsp;'}</div>`); }, 250 + i * 380));
+    setTimeout(() => {
+      if (reduce) { o.remove(); return; }
+      o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = () => o.remove();
+    }, 250 + lines.length * 380 + 700);
+  }
+
+  // Gag 7: confirmation dialog with no way out.
+  function confirmBox() {
+    const d = document.createElement('div');
+    d.className = 'cv-dialog';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', 'Close CV?');
+    d.innerHTML = '<div class="cv-dialog-box"><p class="cv-dialog-title">Close ~/cv?</p>' +
+      '<p>Are you sure you want to close the CV? Unsaved credibility will be lost.</p>' +
+      '<div class="cv-dialog-btns"><button type="button">Keep CV</button><button type="button">Keep CV</button></div></div>';
+    document.body.appendChild(d);
+    d.querySelector('button').focus();
+    d.addEventListener('click', e => {
+      if (!e.target.closest('button')) return;
+      d.remove();
+      toast('great choice.');
+    });
+  }
+
+  // Gag 8: falls off the bottom and bounces back.
+  function fall() {
+    toast('whoops');
+    if (reduce) return;
+    const r = side.getBoundingClientRect();
+    const d = innerHeight - r.top + 40;
+    side.animate([
+      { transform: 'none', easing: 'cubic-bezier(.55,0,1,.45)' },
+      { transform: `translateY(${d}px) rotate(7deg)`, offset: 0.4, easing: 'cubic-bezier(0,.55,.45,1)' },
+      { transform: 'translateY(-26px) rotate(-2deg)', offset: 0.78, easing: 'ease-in' },
+      { transform: 'none' }
+    ], { duration: 1500 });
+  }
+
   function close() {
     if (side.classList.contains('max')) { setMax(false); return; }
-    const gags = wide() ? [hop, deny, fly] : [deny, fly];
+    const gags = [hop, deny, fly, runaway, copy, reboot, confirmBox, fall].filter(g => g !== hop || wide());
     gags[gag++ % gags.length]();
   }
 
@@ -1175,6 +1276,7 @@
     if (!el) return;
     const act = el.dataset.act;
     if (act === 'close') close();
+    else if (act === 'copyclose') { el.closest('.cv-copy').remove(); toast('ok, that one you can close.'); }
     else if (act === 'min') { setMax(false); side.classList.toggle('min'); }
     else if (act === 'max') setMax(!side.classList.contains('max'));
     else if (act === 'goto') setMax(false);
