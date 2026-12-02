@@ -286,13 +286,6 @@
     .cv-backdrop { display: none; position: fixed; inset: 0; z-index: 299; background: rgba(6, 13, 36, 0.6); backdrop-filter: blur(3px); }
     body.cv-open { overflow: hidden; }
     body.cv-open .cv-backdrop { display: block; }
-    .cv-toast {
-      position: fixed; left: 50%; bottom: 1.6rem; z-index: 400; transform: translateX(-50%);
-      max-width: calc(100vw - 2rem); padding: 0.55rem 0.9rem;
-      background: #060d24; border: 1px solid #5ef2c2; color: #5ef2c2;
-      font-family: var(--mono); font-size: 0.8rem; pointer-events: none;
-    }
-    .cv-toast::before { content: "> "; color: #7fa0ff; }
     .side { position: relative; }
     .cv-boot {
       position: absolute; inset: 0; z-index: 2; padding: 2.6rem 1.2rem;
@@ -1115,15 +1108,6 @@
   const wide = () => matchMedia('(min-width: 1001px)').matches;
   let gag = 0;
 
-  function toast(msg) {
-    document.querySelectorAll('.cv-toast').forEach(t => t.remove());
-    const t = document.createElement('div');
-    t.className = 'cv-toast';
-    t.textContent = msg;
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 2800);
-  }
-
   function setMax(on) {
     side.classList.toggle('max', on);
     document.body.classList.toggle('cv-open', on);
@@ -1136,7 +1120,6 @@
     const els = [side, ...layout.querySelectorAll(':scope > section')];
     const first = els.map(e => e.getBoundingClientRect());
     layout.classList.toggle('flip');
-    toast(layout.classList.contains('flip') ? 'nice try. moved to the left instead.' : 'fine, back to the right.');
     if (reduce) return;
     els.forEach((e, i) => {
       const last = e.getBoundingClientRect();
@@ -1152,12 +1135,11 @@
     if (!reduce) side.animate(
       [0, -10, 10, -8, 8, -4, 4, 0].map(x => ({ transform: `translateX(${x}px)` })),
       { duration: 450 });
-    toast("rm: cannot remove '~/cv': Permission denied");
   }
 
   // Gag 3: the window turns into a bird, does a lap, and comes back.
   function fly() {
-    if (reduce) { toast("brb. ok, back."); return; }
+    if (reduce) return;
     const r = side.querySelector('.dot-close').getBoundingClientRect();
     side.style.transformOrigin = 'top left';
     const out = side.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(0.02)', opacity: 0 }],
@@ -1171,14 +1153,12 @@
     const W = innerWidth, H = innerHeight;
     const pts = [[0, 0], [-r.left + W * 0.15, -r.top + H * 0.2], [-r.left + W * 0.5, -r.top + H * 0.08],
                  [-r.left + W * 0.8, -r.top + H * 0.3], [-r.left + W * 0.45, -r.top + H * 0.45], [0, 0]];
-    toast('brb');
     bird.animate(pts.map(([x, y], i) => ({ transform: `translate(${x}px,${y}px) scaleY(${i % 2 ? -1 : 1})` })),
       { duration: 2400, delay: 300, easing: 'ease-in-out' }).onfinish = () => {
         bird.remove();
         out.cancel();
         side.animate([{ transform: 'scale(0.02)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: 0.7 }, { transform: 'none' }],
           { duration: 450, easing: 'ease-out' }).onfinish = () => { side.style.transformOrigin = ''; };
-        toast("...and we're back.");
       };
   }
 
@@ -1193,30 +1173,10 @@
       dot.style.transform = `translate(${20 + Math.random() * 150}px, ${-4 + Math.random() * 8}px)`;
     }
     document.addEventListener('pointermove', flee);
-    toast('catch me if you can');
     setTimeout(() => {
       document.removeEventListener('pointermove', flee);
       dot.style.transform = '';
     }, 4500);
-  }
-
-  // Gag 5: closing spawns a second instance.
-  function copy() {
-    document.querySelectorAll('.cv-copy').forEach(c => c.remove());
-    const r = side.getBoundingClientRect();
-    const c = side.cloneNode(true);
-    c.removeAttribute('id');
-    c.removeAttribute('tabindex');
-    c.classList.remove('min', 'max');
-    c.classList.add('cv-copy');
-    c.querySelectorAll('.side-full, .side-open').forEach(n => n.remove());
-    c.querySelector('.side-title').textContent = '~/cv (copy)';
-    c.querySelectorAll('.dot').forEach(d => { d.dataset.act = 'copyclose'; });
-    c.style.cssText = `position:fixed;z-index:350;margin:0;left:${Math.min(r.left + 32, innerWidth - r.width - 8)}px;` +
-      `top:${Math.max(72, r.top + 32)}px;width:${r.width}px;max-height:70vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.45);`;
-    document.body.appendChild(c);
-    if (!reduce) c.animate([{ transform: 'scale(0.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
-    toast('spawned ~/cv (copy). now there are two of us.');
   }
 
   // Gag 6: fake shutdown, then reboot.
@@ -1247,27 +1207,12 @@
     d.addEventListener('click', e => {
       if (!e.target.closest('button')) return;
       d.remove();
-      toast('great choice.');
     });
-  }
-
-  // Gag 8: falls off the bottom and bounces back.
-  function fall() {
-    toast('whoops');
-    if (reduce) return;
-    const r = side.getBoundingClientRect();
-    const d = innerHeight - r.top + 40;
-    side.animate([
-      { transform: 'none', easing: 'cubic-bezier(.55,0,1,.45)' },
-      { transform: `translateY(${d}px) rotate(7deg)`, offset: 0.4, easing: 'cubic-bezier(0,.55,.45,1)' },
-      { transform: 'translateY(-26px) rotate(-2deg)', offset: 0.78, easing: 'ease-in' },
-      { transform: 'none' }
-    ], { duration: 1500 });
   }
 
   function close() {
     if (side.classList.contains('max')) { setMax(false); return; }
-    const gags = [hop, deny, fly, runaway, copy, reboot, confirmBox, fall].filter(g => g !== hop || wide());
+    const gags = [hop, deny, fly, runaway, reboot, confirmBox].filter(g => g !== hop || wide());
     gags[gag++ % gags.length]();
   }
 
@@ -1276,7 +1221,6 @@
     if (!el) return;
     const act = el.dataset.act;
     if (act === 'close') close();
-    else if (act === 'copyclose') { el.closest('.cv-copy').remove(); toast('ok, that one you can close.'); }
     else if (act === 'min') { setMax(false); side.classList.toggle('min'); }
     else if (act === 'max') setMax(!side.classList.contains('max'));
     else if (act === 'goto') setMax(false);
