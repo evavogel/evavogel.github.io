@@ -615,7 +615,7 @@
       <button type="button" class="dot dot-min" data-act="min" aria-label="Minimize CV window" title="minimize"></button>
       <button type="button" class="dot dot-max" data-act="max" aria-label="Open full CV" title="full CV"></button>
     </span>
-    <span class="side-title">~/cv</span>
+    <span class="side-title">~/short_cv</span>
     <button type="button" class="side-open" data-act="max">full cv</button>
   </div>
   <div class="side-body">
@@ -1112,6 +1112,7 @@
     side.classList.toggle('max', on);
     document.body.classList.toggle('cv-open', on);
     side.querySelector('.side-open').textContent = on ? 'exit [esc]' : 'full cv';
+    side.querySelector('.side-title').textContent = on ? '~/full_cv' : '~/short_cv';
     if (on) { side.classList.remove('min'); side.scrollTop = 0; side.focus({ preventScroll: true }); }
   }
 
