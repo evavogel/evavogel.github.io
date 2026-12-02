@@ -1,0 +1,78 @@
+# Eva-Maria Vogel
+
+> Eva-Maria Vogel is a PhD candidate in communication and media research at the University of Zurich (Department of Communication and Media Research, IKMZ; division of International & Comparative Media Research). She studies political social media influencers: how they build, defend and use credibility, and how they affect young people's political engagement. Her methods are computational: large-scale social media data collection, NLP, LLM-assisted and multimodal content analysis, and field experiments with donated digital trace data. She works with data from the United States, Germany and South Africa, across TikTok, Instagram, YouTube and X.
+
+Website: https://emvogel.com
+Email: eva-maria.vogel@uzh.ch
+Google Scholar: https://scholar.google.com/citations?user=6RXEfiwAAAAJ
+GitHub: https://github.com/evavogel
+University profile: https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research/team/eva-maria-vogel.html
+
+## Research topics
+
+- Political social media influencers (PSMIs) and news influencers
+- Source credibility, expertise and trustworthiness signals, persuasion
+- Youth political engagement and mobilization online
+- Computational social science: LLM-assisted content analysis, annotation cost and reliability, multimodal (video, image, text) analysis
+- Data donation and digital trace data
+- LLMs, search engines and political information; misinformation and fact-checking
+- Psychology of science and science skepticism (earlier work)
+
+## Positions
+
+- 2025-now: Research & Teaching Assistant, International & Comparative Media Research, IKMZ, University of Zurich. Employed on the SNSF project "Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement" (Swiss National Science Foundation, grant 10001835, 2024-2028; PI Prof. Dr. Frank Esser): https://data.snf.ch/grants/grant/10001835
+- 2023-now: Research Assistant, PsySci Lab (Psychology of Science), University of Amsterdam (PI Prof. Dr. Bastiaan Rutjens): https://www.psychologyofscience.nl/
+- 2024: Research visit, University of Essex (eye-tracking study on science and religion)
+- 2023-2024: Research Assistant, ASCoR Research Priority Area Polarisation, University of Amsterdam (PI Prof. Dr. Allard Feddes)
+
+## Education
+
+- 2025-now: PhD candidate, Communication and Media Research, University of Zurich. Dissertation: "How Political Influencers Build, Defend, and Leverage Credibility". Supervisors: Prof. Dr. Frank Esser, Prof. Dr. Anne Schulz.
+- 2026-now: DSI Excellence Program, Digital Society Initiative, University of Zurich (interdisciplinary doctoral curriculum)
+- 2023-2025: M.Sc. Research Master Psychology, University of Amsterdam
+- 2020-2023: B.Sc. Politics, Psychology, Law and Economics (PPLE, Hons.), University of Amsterdam
+
+## Service and memberships
+
+- 2026-now: Editorial Board, DOCA - Database of Variables for Content Analysis: https://www.hope.uzh.ch/doca/
+- 2025-now: Member, DSI Community Digital Publics, University of Zurich: https://digitalpublics.dsi.uzh.ch/
+
+## Publications
+
+- Wack, M., Pipal, C., & Vogel, E.-M. (accepted). Do citation limits constrain diversity? Evidence from a natural experiment across political science journals. PS: Political Science & Politics.
+- Vogel, E.-M., Wack, M., Pipal, C., & Esser, F. (forthcoming). Who are the news influencers? Origins of fame and the boundary with journalism in the 2024 U.S. presidential election. In D. Schill & J. A. Hendricks (Eds.), Media, Influence, and the 2024 U.S. Presidential Election. Routledge.
+- Pipal, C., Wack, M., Profos, A. A., Vogel, E.-M., Wittstock, N., & Mpadanes, M. (2026). When does self-correction work for LLMs in content analysis? The role of external structure and task complexity. Computational Communication Research, 8(2), 1-35. https://doi.org/10.5117/ccr2026.2.13.pipa
+- Kesberg, R., Feddes, A. R., Vogel, E., & Rutjens, B. T. (2025). Associations between perceived societal polarisation and (extreme) non-normative attitudes and behaviour. Social Inclusion, 13. https://doi.org/10.17645/si.10248
+
+## Preprints
+
+- Pipal, C., Wack, M., Vogel, E.-M., & Esser, F. (2026). Learning to be political: Audience reinforcement and the disproportionate political role of smaller social media influencers. SocArXiv. https://doi.org/10.31235/osf.io/rykgf_v1
+- Wack, M., Vogel, E.-M., & Pipal, C. (2026). Biased provision: Cross-provider divergence in how LLMs and search engines supply evidence on contested political questions. SocArXiv. https://doi.org/10.31235/osf.io/5g2tw_v1
+- Wack, M., Pipal, C., & Vogel, E.-M. (2026). Nice try, ChatGPT: AI accusations target opponents and divert political debates. SocArXiv. https://doi.org/10.31235/osf.io/36mys_v1
+- Pipal, C., Vogel, E.-M., Wack, M., & Esser, F. (2026). Researchers waste 80% of LLM annotation costs by classifying one text at a time. arXiv. https://arxiv.org/abs/2604.03684
+- Wack, M., Vogel, E.-M., Pipal, C., & Warren, P. (2026). Fact-checks can help inoculate LLMs against disinformation. SocArXiv. https://doi.org/10.31235/osf.io/nrs5z_v1
+
+## Conference presentations
+
+- 2026-10: Data Donation as a Compliance and Exposure Instrument: A TikTok Field Experiment around South Africa's 2026 Local Elections. Data Donation Symposium 2026.
+- 2026-09: How Partisan News Influencers Signal Credibility in the 2024 U.S. Election. ECREA European Communication Conference, Masaryk University, Brno.
+- 2026-08: Seen but Not Named: Cross-Modal Candidate Visibility on Political TikTok. DDC26 Pre-Conference, Aarhus.
+- 2026-06: Building Credibility in the 2024 U.S. Election: How Partisan News Influencers Signal Expertise and Trustworthiness. ICA Annual Conference, Political Communication Division, Cape Town.
+- 2026-04: Signaling Credibility at Scale: A Computational Framework for the 2024 U.S. Election. COMPTEXT 2026, University of Birmingham. Slides: https://emvogel.com/comptext2026/
+- 2026-02: Building Credibility in the 2024 U.S. Election: How Partisan News Influencers Signal Expertise and Trustworthiness. 24 Hours of Political Psychology, University of Vienna.
+- 2025-09: Trust in the Digital Age: News Influencers, Political Misinformation, and Audience Perceptions. ECREA Political Communication Section Interim Conference, University of Innsbruck.
+
+## Media
+
+- 2026-02: Expert interview, watson.ch, on a Swiss influencer turning political: https://www.watson.ch/schweiz/social-media/998808263-influencer-joung-gustav-wird-politisch-migros-beendet-zusammenarbeit
+
+## Resources
+
+- [COMPTEXT 2026 slides](https://emvogel.com/comptext2026/): Signaling Credibility at Scale
+- [Content Analysis at Scale workshop slides](https://evavogel.github.io/caas/how_to_caas.html): from text corpus to classified data with LLMs (University of Zurich, 2026)
+- [caas code repository](https://github.com/evavogel/caas/tree/master): workshop materials and LLM annotation demo
+- [Codebook: Credibility in Political Social Media Influencers' Content](https://emvogel.com/codebook/Codebook_Credibility.pdf): working draft, May 2026
+
+## Skills
+
+R, Python, SPSS; computational text analysis, NLP, LLM-assisted annotation, multimodal analysis, network analysis, experimental design, eye-tracking. Languages: German (native), English (C2), Italian (B1), Dutch (A2).
