@@ -14,6 +14,7 @@
   <meta property="og:title" content="Eva-Maria Vogel | PhD Candidate, University of Zurich">
   <meta property="og:description" content="PhD candidate at the University of Zurich researching political social media influencers, credibility, and computational methods.">
   <meta property="og:url" content="https://emvogel.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:image" content="https://emvogel.com/images/zurich-header.jpg">
 
   <!-- JSON-LD structured data (tells Google exactly who this page is about) -->
@@ -1034,7 +1035,6 @@
   });
 
   function spawnBird(rect) {
-    const ns = 'http://www.w3.org/2000/svg';
     const wrap = document.createElement('div');
     wrap.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;';
 
@@ -1043,31 +1043,16 @@
     wrap.style.left = startX + 'px';
     wrap.style.top  = startY + 'px';
 
-    const svg  = document.createElementNS(ns, 'svg');
-    const size = 16 + Math.random() * 10;
-    svg.setAttribute('viewBox', '0 0 20 10');
-    svg.setAttribute('width',  size);
-    svg.setAttribute('height', size / 2);
-
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', '#8fb0ff');
-    path.setAttribute('stroke-width', '2');
-    path.setAttribute('stroke-linecap', 'round');
-    path.setAttribute('d', 'M0,6 Q5,0 10,6 Q15,0 20,6');
-
-    const anim = document.createElementNS(ns, 'animate');
-    anim.setAttribute('attributeName', 'd');
-    anim.setAttribute('values',
-      'M0,6 Q5,0 10,6 Q15,0 20,6;' +
-      'M0,4 Q5,5 10,4 Q15,5 20,4;' +
-      'M0,6 Q5,0 10,6 Q15,0 20,6');
-    anim.setAttribute('dur', (0.4 + Math.random() * 0.2) + 's');
-    anim.setAttribute('repeatCount', 'indefinite');
-
-    path.appendChild(anim);
-    svg.appendChild(path);
-    wrap.appendChild(svg);
+    // Same pixel bird as the logo, flapping between wings-up and wings-down frames.
+    const up   = ["##.....##", "..#...#..", "...#.#...", "....#...."];
+    const down = ["....#....", "...#.#...", "..#...#..", "##.....##"];
+    const frame = rows => rows.map((r, y) => [...r].map((c, x) =>
+      c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+    const px  = 2.5 + Math.random() * 1.5;
+    const dur = (0.4 + Math.random() * 0.2).toFixed(2) + 's';
+    const flap = v => `<animate attributeName="opacity" values="${v}" dur="${dur}" calcMode="discrete" repeatCount="indefinite"/>`;
+    wrap.innerHTML = `<svg width="${9 * px}" height="${4 * px}" viewBox="0 0 9 4" fill="#8fb0ff" shape-rendering="crispEdges">` +
+      `<g>${flap('1;0')}${frame(up)}</g><g opacity="0">${flap('0;1')}${frame(down)}</g></svg>`;
     document.body.appendChild(wrap);
 
     const angle = (-165 + Math.random() * 150) * Math.PI / 180;
