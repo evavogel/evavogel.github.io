@@ -219,7 +219,6 @@
       column-gap: 5rem;
     }
     .layout > section { grid-column: 1; padding: 3.6rem 0; min-width: 0; }
-    .layout > section ~ section { border-top: 1px dashed var(--border); }
 
     /* ── CV sidebar ── */
     .side {
@@ -242,10 +241,63 @@
       font-size: 0.75rem;
       color: #5ef2c2;
     }
-    .side-bar .dots { display: flex; gap: 5px; }
-    .side-bar .dots i { width: 8px; height: 8px; background: #ff5f57; display: block; }
-    .side-bar .dots i:nth-child(2) { background: #febc2e; }
-    .side-bar .dots i:nth-child(3) { background: #28c840; }
+    .side-bar .dots { display: flex; gap: 6px; }
+    .side-bar .dot { position: relative; width: 11px; height: 11px; padding: 0; border: 0; background: #ff5f57; cursor: pointer; }
+    .side-bar .dot-min { background: #febc2e; }
+    .side-bar .dot-max { background: #28c840; }
+    .side-bar .dots:hover .dot::after, .side-bar .dot:focus-visible::after {
+      position: absolute; inset: 0; font: 700 10px/11px var(--mono); color: rgba(0, 0, 0, 0.6); text-align: center;
+    }
+    .side-bar .dot-close::after { content: "\00d7"; }
+    .side-bar .dot-min::after { content: "\2013"; }
+    .side-bar .dot-max::after { content: "+"; }
+    .side-bar .dot:focus-visible { outline: 1px solid #5ef2c2; outline-offset: 2px; }
+    .side-open {
+      margin-left: auto; padding: 0.1rem 0.5rem; cursor: pointer;
+      background: none; border: 1px solid #24305c; color: #5ef2c2;
+      font-family: var(--mono); font-size: 0.66rem;
+    }
+    .side-open:hover, .side-open:focus-visible { border-color: #5ef2c2; outline: none; }
+    .side.min .side-body { display: none; }
+    .side.min .side-title::after { content: " [minimized]"; color: #7fa0ff; }
+    .side-full { display: none; }
+    .side.max {
+      position: fixed; z-index: 300; margin: 0; align-self: stretch; justify-self: stretch;
+      inset: 4vh max(3vw, calc((100vw - 1120px) / 2));
+      overflow-y: auto; overscroll-behavior: contain;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+      animation: cv-pop 0.25s ease-out;
+    }
+    .side.max .side-bar { position: sticky; top: 0; z-index: 1; }
+    .side.max .side-body { display: none; }
+    .side.max .side-full { display: block; padding: 2rem 2.4rem 2.6rem; }
+    @keyframes cv-pop { from { transform: scale(0.96); opacity: 0; } }
+    .cv-head { margin-bottom: 1.8rem; }
+    .cv-head h3 { font-size: 1.7rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .cv-head p { font-family: var(--mono); font-size: 0.8rem; color: #aeb8d8; margin-top: 0.2rem; }
+    .cv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+    .cv-cols > div > .side-label:first-child { margin-top: 0; }
+    .side-full .side-list li { font-size: 0.9rem; }
+    .side-list .desc { display: block; margin-top: 0.2rem; font-size: 0.8rem; color: #c7cfea; }
+    .side-list .desc ul { padding-left: 1rem; }
+    .side-full .side-list .desc li { border: 0; padding: 0; font-size: inherit; list-style: square; }
+    .cv-skills { font-size: 0.86rem; color: #dfe5ff; }
+    .cv-skills dt { font-family: var(--mono); font-size: 0.7rem; color: #7fa0ff; margin-top: 0.6rem; }
+    .cv-backdrop { display: none; position: fixed; inset: 0; z-index: 299; background: rgba(6, 13, 36, 0.6); backdrop-filter: blur(3px); }
+    body.cv-open { overflow: hidden; }
+    body.cv-open .cv-backdrop { display: block; }
+    .cv-toast {
+      position: fixed; left: 50%; bottom: 1.6rem; z-index: 400; transform: translateX(-50%);
+      max-width: calc(100vw - 2rem); padding: 0.55rem 0.9rem;
+      background: #060d24; border: 1px solid #5ef2c2; color: #5ef2c2;
+      font-family: var(--mono); font-size: 0.8rem; pointer-events: none;
+    }
+    .cv-toast::before { content: "> "; color: #7fa0ff; }
+    @media (min-width: 1001px) {
+      .layout.flip { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+      .layout.flip > section { grid-column: 2; }
+      .layout.flip > .side { grid-column: 1; }
+    }
     .side-body { padding: 1.2rem 1.3rem 1.4rem; }
     .side-label {
       display: flex;
@@ -466,6 +518,11 @@
     @media (max-width: 1000px) {
       .layout { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
       .side { grid-column: 1; grid-row: auto; margin: 0 0 3rem; }
+      .cv-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .side.max { inset: 0; }
+      .side.max .side-full { padding: 1.4rem 1.2rem 2rem; }
     }
     @media (max-width: 680px) {
       nav { padding: 0 1rem; }
@@ -540,8 +597,16 @@
 </section>
 
 <!-- ── CV sidebar ── -->
-<aside class="side" id="cv" aria-label="Curriculum vitae">
-  <div class="side-bar"><span class="dots"><i></i><i></i><i></i></span><span>~/cv</span></div>
+<aside class="side" id="cv" aria-label="Curriculum vitae" tabindex="-1">
+  <div class="side-bar">
+    <span class="dots">
+      <button type="button" class="dot dot-close" data-act="close" aria-label="Close CV window" title="close"></button>
+      <button type="button" class="dot dot-min" data-act="min" aria-label="Minimize CV window" title="minimize"></button>
+      <button type="button" class="dot dot-max" data-act="max" aria-label="Open full CV" title="full CV"></button>
+    </span>
+    <span class="side-title">~/cv</span>
+    <button type="button" class="side-open" data-act="max">full cv</button>
+  </div>
   <div class="side-body">
     <p class="side-label"><span data-px="case" data-color="#5ef2c2"></span>positions &amp; projects</p>
     <ul class="side-list">
@@ -571,7 +636,7 @@
     <ul class="side-list">
       <li>
         <span class="when">2025&ndash;now</span>
-        <span class="title">PhD, Communication &amp; Media Research</span>
+        <span class="title">PhD Candidate, Communication &amp; Media Research</span>
         <span class="sub">University of Zurich</span>
       </li>
       <li>
@@ -607,7 +672,128 @@
       </li>
     </ul>
   </div>
+  <div class="side-full">
+    <div class="cv-head">
+      <h3>Eva-Maria Vogel</h3>
+      <p>PhD Candidate &middot; Department of Communication and Media Research (IKMZ) &middot; University of Zurich</p>
+    </div>
+    <div class="cv-cols">
+      <div>
+        <p class="side-label"><span data-px="case" data-color="#5ef2c2"></span>academic positions</p>
+        <ul class="side-list">
+          <li>
+            <span class="when">2025&ndash;now</span>
+            <span class="title">Research &amp; Teaching Assistant</span>
+            <span class="sub"><a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a></span>
+            <span class="meta">IKMZ, University of Zurich</span>
+            <span class="desc">PhD project on political social media influencers, their credibility-building strategies and their effects on political engagement. Social media data across platforms (TikTok, Instagram, YouTube, X) and countries (United States, Germany, South Africa).</span>
+          </li>
+          <li>
+            <span class="when">2025&ndash;now</span>
+            <span class="title">Researcher</span>
+            <span class="sub"><a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a></span>
+            <span class="meta">Swiss National Science Foundation, 2024&ndash;2028</span>
+            <span class="meta">PI: <strong>Prof. Dr. Frank Esser</strong></span>
+          </li>
+          <li>
+            <span class="when">2023&ndash;now</span>
+            <span class="title">Research Assistant</span>
+            <span class="sub"><a href="https://www.psychologyofscience.nl/" target="_blank" rel="noopener">PsySci Lab (Psychology of Science)</a></span>
+            <span class="meta">University of Amsterdam</span>
+            <span class="meta">PI: <strong>Prof. Dr. Bastiaan Rutjens</strong></span>
+            <span class="desc"><ul><li>Meta-analysis on the perception of science and predictors of science skepticism</li><li>Data analysis for PSYDISC scale validation</li><li>Support for ERC grant applications</li></ul></span>
+          </li>
+          <li>
+            <span class="when">2024</span>
+            <span class="title">Research Visit</span>
+            <span class="sub">University of Essex, United Kingdom</span>
+            <span class="meta">Supervisor: <strong>Dr. Natalia Zarzeczna</strong></span>
+            <span class="desc">Eye-tracking study on the compatibility of science and religion.</span>
+          </li>
+          <li>
+            <span class="when">2023&ndash;2024</span>
+            <span class="title">Research Assistant</span>
+            <span class="sub">ASCoR Research Priority Area Polarisation, University of Amsterdam</span>
+            <span class="meta">PI: <strong>Prof. Dr. Allard Feddes</strong></span>
+            <span class="desc">Stimuli, survey design and analysis for the project &ldquo;Bovenland&rdquo; on perceived polarisation and non-normative attitudes.</span>
+          </li>
+        </ul>
+        <p class="side-label"><span data-px="pen" data-color="#5ef2c2"></span>service &amp; memberships</p>
+        <ul class="side-list">
+          <li>
+            <span class="when">2026&ndash;now</span>
+            <span class="title">Editorial Board</span>
+            <span class="sub"><a href="https://www.hope.uzh.ch/doca/" target="_blank" rel="noopener">DOCA: Database of Variables for Content Analysis</a></span>
+          </li>
+          <li>
+            <span class="when">now</span>
+            <span class="title">Member</span>
+            <span class="sub"><a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Community Digital Publics</a></span>
+            <span class="meta">Digital Society Initiative, University of Zurich</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="side-label"><span data-px="cap" data-color="#5ef2c2"></span>education</p>
+        <ul class="side-list">
+          <li>
+            <span class="when">2025&ndash;now</span>
+            <span class="title">PhD Candidate, Communication &amp; Media Research</span>
+            <span class="sub">University of Zurich</span>
+            <span class="meta">Supervisors: <strong>Prof. Dr. Frank Esser</strong>, <strong>Prof. Dr. Anne Schulz</strong></span>
+            <span class="desc">Dissertation: <em>How Political Influencers Build, Defend, and Leverage Credibility</em></span>
+          </li>
+          <li>
+            <span class="when">2026&ndash;now</span>
+            <span class="title"><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a></span>
+            <span class="sub">Digital Society Initiative, University of Zurich</span>
+            <span class="desc">Interdisciplinary doctoral curriculum alongside the PhD.</span>
+          </li>
+          <li>
+            <span class="when">2023&ndash;2025</span>
+            <span class="title">M.Sc. Research Master Psychology</span>
+            <span class="sub">University of Amsterdam</span>
+          </li>
+          <li>
+            <span class="when">2020&ndash;2023</span>
+            <span class="title">B.Sc. Politics, Psychology, Law and Economics (Hons.)</span>
+            <span class="sub">University of Amsterdam</span>
+          </li>
+          <li>
+            <span class="when">2021&ndash;2022</span>
+            <span class="title">Minor in Privacy Studies</span>
+            <span class="sub">University of Amsterdam</span>
+          </li>
+        </ul>
+        <p class="side-label"><span data-px="doc" data-color="#5ef2c2"></span>publications &amp; talks</p>
+        <ul class="side-list">
+          <li>
+            <span class="title"><a href="#research" data-act="goto">9 publications and preprints &rarr;</a></span>
+          </li>
+          <li>
+            <span class="title"><a href="#talks" data-act="goto">7 conference presentations &rarr;</a></span>
+          </li>
+        </ul>
+        <p class="side-label"><span data-px="screen" data-color="#5ef2c2"></span>other experience</p>
+        <ul class="side-list">
+          <li>
+            <span class="when">2020&ndash;2025</span>
+            <span class="title">Content Marketing &amp; Operations</span>
+            <span class="sub">Scribbr</span>
+            <span class="desc">SEO strategy, HTML implementation, academic content writing.</span>
+          </li>
+        </ul>
+        <p class="side-label"><span data-px="code" data-color="#5ef2c2"></span>skills</p>
+        <dl class="cv-skills">
+          <dt>programming</dt><dd>R, Python, SPSS, NetLogo</dd>
+          <dt>methods</dt><dd>Computational text analysis, NLP, LLM-assisted annotation, multimodal analysis, network analysis, experimental design, eye-tracking, agent-based modeling</dd>
+          <dt>languages</dt><dd>German (native), English (C2), Italian (B1), Dutch (A2)</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
 </aside>
+<div class="cv-backdrop" data-act="max"></div>
 
 <!-- ── Research ── -->
 <section id="research">
@@ -900,6 +1086,101 @@
       fill:     'forwards'
     }).onfinish = () => wrap.remove();
   }
+})();
+
+// CV window: minimize, full view, and a close button that refuses to close.
+(function () {
+  const side = document.getElementById('cv');
+  const layout = document.querySelector('.layout');
+  if (!side) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = () => matchMedia('(min-width: 1001px)').matches;
+  let gag = 0;
+
+  function toast(msg) {
+    document.querySelectorAll('.cv-toast').forEach(t => t.remove());
+    const t = document.createElement('div');
+    t.className = 'cv-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2800);
+  }
+
+  function setMax(on) {
+    side.classList.toggle('max', on);
+    document.body.classList.toggle('cv-open', on);
+    side.querySelector('.side-open').textContent = on ? 'exit [esc]' : 'full cv';
+    if (on) { side.classList.remove('min'); side.scrollTop = 0; side.focus({ preventScroll: true }); }
+  }
+
+  // Gag 1: hop to the other side of the page (FLIP animation).
+  function hop() {
+    const els = [side, ...layout.querySelectorAll(':scope > section')];
+    const first = els.map(e => e.getBoundingClientRect());
+    layout.classList.toggle('flip');
+    toast(layout.classList.contains('flip') ? 'nice try. moved to the left instead.' : 'fine, back to the right.');
+    if (reduce) return;
+    els.forEach((e, i) => {
+      const last = e.getBoundingClientRect();
+      e.animate([
+        { transform: `translate(${first[i].left - last.left}px, ${first[i].top - last.top}px)` },
+        { transform: 'none' }
+      ], { duration: 750, easing: 'cubic-bezier(.5,-0.35,.3,1.35)' });
+    });
+  }
+
+  // Gag 2: permission denied, with a shake.
+  function deny() {
+    if (!reduce) side.animate(
+      [0, -10, 10, -8, 8, -4, 4, 0].map(x => ({ transform: `translateX(${x}px)` })),
+      { duration: 450 });
+    toast("rm: cannot remove '~/cv': Permission denied");
+  }
+
+  // Gag 3: the window turns into a bird, does a lap, and comes back.
+  function fly() {
+    if (reduce) { toast("brb. ok, back."); return; }
+    const r = side.querySelector('.dot-close').getBoundingClientRect();
+    side.style.transformOrigin = 'top left';
+    const out = side.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(0.02)', opacity: 0 }],
+      { duration: 380, easing: 'ease-in', fill: 'forwards' });
+    const bird = document.createElement('div');
+    bird.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;z-index:400;pointer-events:none;`;
+    bird.innerHTML = '<svg width="36" height="16" viewBox="0 0 9 4" fill="#5ef2c2" shape-rendering="crispEdges">' +
+      ["##.....##", "..#...#..", "...#.#...", "....#...."].map((row, y) => [...row].map((c, x) =>
+        c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('') + '</svg>';
+    document.body.appendChild(bird);
+    const W = innerWidth, H = innerHeight;
+    const pts = [[0, 0], [-r.left + W * 0.15, -r.top + H * 0.2], [-r.left + W * 0.5, -r.top + H * 0.08],
+                 [-r.left + W * 0.8, -r.top + H * 0.3], [-r.left + W * 0.45, -r.top + H * 0.45], [0, 0]];
+    toast('brb');
+    bird.animate(pts.map(([x, y], i) => ({ transform: `translate(${x}px,${y}px) scaleY(${i % 2 ? -1 : 1})` })),
+      { duration: 2400, delay: 300, easing: 'ease-in-out' }).onfinish = () => {
+        bird.remove();
+        out.cancel();
+        side.animate([{ transform: 'scale(0.02)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: 0.7 }, { transform: 'none' }],
+          { duration: 450, easing: 'ease-out' }).onfinish = () => { side.style.transformOrigin = ''; };
+        toast("...and we're back.");
+      };
+  }
+
+  function close() {
+    if (side.classList.contains('max')) { setMax(false); return; }
+    const gags = wide() ? [hop, deny, fly] : [deny, fly];
+    gags[gag++ % gags.length]();
+  }
+
+  document.addEventListener('click', function (e) {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    if (act === 'close') close();
+    else if (act === 'min') { setMax(false); side.classList.toggle('min'); }
+    else if (act === 'max') setMax(!side.classList.contains('max'));
+    else if (act === 'goto') setMax(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('max')) setMax(false); });
+  document.querySelector('nav a[href="#cv"]').addEventListener('click', () => side.classList.remove('min'));
 })();
 </script>
 <script data-goatcounter="https://emvogel.goatcounter.com/count"
