@@ -87,8 +87,8 @@
       --border: #e2e5ec;
       --bg: #fbfbfd;
       --card: #ffffff;
-      --max-width: 1180px;
-      --side-w: 330px;
+      --max-width: 1320px;
+      --side-w: 340px;
       --pixel: "Silkscreen", "Courier New", monospace;
       --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -216,7 +216,7 @@
       padding: 0 1.5rem;
       display: grid;
       grid-template-columns: minmax(0, 1fr) var(--side-w);
-      column-gap: 3.5rem;
+      column-gap: 5rem;
     }
     .layout > section { grid-column: 1; padding: 3.6rem 0; min-width: 0; }
     .layout > section ~ section { border-top: 1px dashed var(--border); }
@@ -229,62 +229,54 @@
       margin-top: 3.6rem;
       display: flex;
       flex-direction: column;
-      background: var(--blue);
+      background: #0b1535;
       color: #fff;
-      border: 2px solid var(--ink);
-      box-shadow: 7px 7px 0 var(--ink);
     }
     .side-bar {
       display: flex;
       align-items: center;
       gap: 0.7rem;
-      padding: 0.45rem 0.8rem;
-      background: #001a73;
-      border-bottom: 2px solid var(--ink);
+      padding: 0.5rem 0.9rem;
+      background: #060d24;
       font-family: var(--pixel);
       font-size: 0.75rem;
-      color: #b9c8ff;
+      color: #5ef2c2;
     }
-    .side-bar .dots { display: flex; gap: 4px; }
-    .side-bar .dots i { width: 8px; height: 8px; background: #ffd23f; display: block; }
-    .side-bar .dots i:nth-child(2) { background: #7fb2ff; }
-    .side-bar .dots i:nth-child(3) { background: #fff; }
-    .side-body {
-      padding: 1.1rem 1.2rem 1.3rem;
-      background-image:
-        linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.045) 75%),
-        linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.045) 75%);
-      background-size: 8px 8px;
-      background-position: 0 0, 4px 4px;
-    }
+    .side-bar .dots { display: flex; gap: 5px; }
+    .side-bar .dots i { width: 8px; height: 8px; background: #ff5f57; display: block; }
+    .side-bar .dots i:nth-child(2) { background: #febc2e; }
+    .side-bar .dots i:nth-child(3) { background: #28c840; }
+    .side-body { padding: 1.2rem 1.3rem 1.4rem; }
     .side-label {
       display: flex;
       align-items: center;
       gap: 0.5rem;
       font-family: var(--pixel);
       font-size: 0.74rem;
-      color: #ffd23f;
-      margin: 1.4rem 0 0.6rem;
+      color: #5ef2c2;
+      margin: 1.5rem 0 0.6rem;
     }
     .side-label:first-child { margin-top: 0; }
     .side-list { list-style: none; }
     .side-list li {
-      padding: 0.55rem 0 0.55rem 0.75rem;
-      border-left: 2px solid rgba(255, 255, 255, 0.22);
-      font-size: 0.84rem;
+      padding: 0.5rem 0 0.5rem 0.8rem;
+      border-left: 2px solid #24305c;
+      font-size: 0.86rem;
       line-height: 1.45;
     }
-    .side-list li:hover { border-left-color: #ffd23f; }
+    .side-list li:hover { border-left-color: #5ef2c2; }
     .side-list .when {
       display: block;
       font-family: var(--mono);
       font-size: 0.7rem;
-      color: #9fb6ff;
+      color: #7fa0ff;
     }
     .side-list .title { display: block; font-weight: 600; color: #fff; }
-    .side-list .meta { display: block; margin-top: 0.15rem; font-size: 0.76rem; color: #c9d4ff; }
-    .side a { color: #fff; text-decoration-color: rgba(255, 210, 63, 0.7); text-underline-offset: 2px; }
-    .side a:hover { color: #ffd23f; }
+    .side-list .sub { display: block; color: #dfe5ff; }
+    .side-list .meta { display: block; font-size: 0.76rem; color: #aeb8d8; }
+    .side abbr { text-decoration: none; cursor: help; }
+    .side a { color: #fff; text-decoration-color: rgba(94, 242, 194, 0.6); text-underline-offset: 2px; }
+    .side a:hover { color: #5ef2c2; }
 
     h2 {
       display: flex;
@@ -550,78 +542,65 @@
 <aside class="side" id="cv" aria-label="Curriculum vitae">
   <div class="side-bar"><span class="dots"><i></i><i></i><i></i></span><span>~/cv</span></div>
   <div class="side-body">
-    <p class="side-label"><span data-px="case" data-color="#ffd23f"></span>positions &amp; projects</p>
+    <p class="side-label"><span data-px="case" data-color="#5ef2c2"></span>positions &amp; projects</p>
     <ul class="side-list">
       <li>
         <span class="when">2025&ndash;now</span>
-        <div>
-          <span class="title">PhD Candidate and Research &amp; Teaching Assistant</span>
-          <span class="meta"><a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a>, Department of Communication and Media Research (IKMZ), University of Zurich</span>
-        </div>
+        <span class="title">Research &amp; Teaching Assistant</span>
+        <span class="sub"><a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a></span>
+        <span class="meta">University of Zurich</span>
       </li>
       <li>
         <span class="when">2025&ndash;now</span>
-        <div>
-          <span class="title">Researcher, SNSF project <a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a></span>
-          <span class="meta">Swiss National Science Foundation, grant 10001835 (2024&ndash;2028) &middot; PI: Prof. Dr. Frank Esser</span>
-        </div>
+        <span class="title">Researcher</span>
+        <span class="sub"><a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers</a></span>
+        <span class="meta">SNSF project</span>
       </li>
       <li>
         <span class="when">2023&ndash;now</span>
-        <div>
-          <span class="title">Research Assistant, <a href="https://www.psychologyofscience.nl/" target="_blank" rel="noopener">PsySci Lab (Psychology of Science)</a></span>
-          <span class="meta">Department of Psychology, University of Amsterdam &middot; PI: Prof. Dr. Bastiaan Rutjens</span>
-        </div>
+        <span class="title">Research Assistant</span>
+        <span class="sub"><a href="https://www.psychologyofscience.nl/" target="_blank" rel="noopener">PsySci Lab</a></span>
+        <span class="meta">University of Amsterdam</span>
       </li>
     </ul>
 
-    <p class="side-label"><span data-px="cap" data-color="#ffd23f"></span>education</p>
+    <p class="side-label"><span data-px="cap" data-color="#5ef2c2"></span>education</p>
     <ul class="side-list">
       <li>
         <span class="when">2025&ndash;now</span>
-        <div>
-          <span class="title">PhD in Communication and Media Research</span>
-          <span class="meta">University of Zurich &middot; Supervisors: Prof. Dr. Frank Esser, Prof. Dr. Anne Schulz</span>
-        </div>
+        <span class="title">PhD, Communication &amp; Media Research</span>
+        <span class="sub">University of Zurich</span>
       </li>
       <li>
         <span class="when">2026&ndash;now</span>
-        <div>
-          <span class="title"><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a></span>
-          <span class="meta">Digital Society Initiative, University of Zurich &middot; interdisciplinary doctoral curriculum</span>
-        </div>
+        <span class="title"><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a></span>
+        <span class="sub">Digital Society Initiative, UZH</span>
       </li>
       <li>
         <span class="when">2023&ndash;2025</span>
-        <div>
-          <span class="title">M.Sc. Research Master Psychology</span>
-          <span class="meta">University of Amsterdam</span>
-        </div>
+        <span class="title">M.Sc. Research Master Psychology</span>
+        <span class="sub">University of Amsterdam</span>
       </li>
       <li>
         <span class="when">2020&ndash;2023</span>
-        <div>
-          <span class="title">B.Sc. Politics, Psychology, Law and Economics (Hons.)</span>
-          <span class="meta">University of Amsterdam</span>
-        </div>
+        <span class="title">B.Sc. <abbr title="Politics, Psychology, Law and Economics">PPLE</abbr> (Hons.)</span>
+        <span class="sub">University of Amsterdam</span>
       </li>
     </ul>
 
-    <p class="side-label"><span data-px="pen" data-color="#ffd23f"></span>service &amp; memberships</p>
+    <p class="side-label"><span data-px="pen" data-color="#5ef2c2"></span>service &amp; memberships</p>
     <ul class="side-list">
       <li>
         <span class="when">2026&ndash;now</span>
-        <div>
-          <span class="title">Editorial Board, <a href="https://www.hope.uzh.ch/doca/" target="_blank" rel="noopener">DOCA: Database of Variables for Content Analysis</a></span>
-          <span class="meta">Open-access, peer-reviewed database of content-analysis variables</span>
-        </div>
+        <span class="title">Editorial Board</span>
+        <span class="sub"><a href="https://www.hope.uzh.ch/doca/" target="_blank" rel="noopener">DOCA</a></span>
+        <span class="meta">Database of Variables for Content Analysis</span>
       </li>
       <li>
-        <span class="when">member</span>
-        <div>
-          <span class="title"><a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Community Digital Publics</a></span>
-          <span class="meta">Digital Society Initiative, University of Zurich</span>
-        </div>
+        <span class="when">now</span>
+        <span class="title">Member</span>
+        <span class="sub"><a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Digital Publics</a></span>
+        <span class="meta">Digital Society Initiative, UZH</span>
       </li>
     </ul>
   </div>
