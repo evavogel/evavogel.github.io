@@ -82,7 +82,8 @@
       --border: #e2e5ec;
       --bg: #fbfbfd;
       --card: #ffffff;
-      --max-width: 880px;
+      --max-width: 1180px;
+      --side-w: 330px;
       --pixel: "Silkscreen", "Courier New", monospace;
       --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -204,12 +205,81 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     /* ── Sections ── */
-    section {
+    .layout {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 3.6rem 1.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--side-w);
+      column-gap: 3.5rem;
     }
-    section + section { border-top: 1px dashed var(--border); }
+    .layout > section { grid-column: 1; padding: 3.6rem 0; min-width: 0; }
+    .layout > section ~ section { border-top: 1px dashed var(--border); }
+
+    /* ── CV sidebar ── */
+    .side {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      align-self: start;
+      margin-top: 3.6rem;
+      display: flex;
+      flex-direction: column;
+      background: var(--blue);
+      color: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .side-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 0.8rem;
+      background: #001a73;
+      border-bottom: 2px solid var(--ink);
+      font-family: var(--pixel);
+      font-size: 0.75rem;
+      color: #b9c8ff;
+    }
+    .side-bar .dots { display: flex; gap: 4px; }
+    .side-bar .dots i { width: 8px; height: 8px; background: #ffd23f; display: block; }
+    .side-bar .dots i:nth-child(2) { background: #7fb2ff; }
+    .side-bar .dots i:nth-child(3) { background: #fff; }
+    .side-body {
+      padding: 1.1rem 1.2rem 1.3rem;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.045) 75%),
+        linear-gradient(45deg, rgba(255,255,255,0.045) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.045) 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 4px 4px;
+    }
+    .side-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--pixel);
+      font-size: 0.74rem;
+      color: #ffd23f;
+      margin: 1.4rem 0 0.6rem;
+    }
+    .side-label:first-child { margin-top: 0; }
+    .side-list { list-style: none; }
+    .side-list li {
+      padding: 0.55rem 0 0.55rem 0.75rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .side-list li:hover { border-left-color: #ffd23f; }
+    .side-list .when {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: #9fb6ff;
+    }
+    .side-list .title { display: block; font-weight: 600; color: #fff; }
+    .side-list .meta { display: block; margin-top: 0.15rem; font-size: 0.76rem; color: #c9d4ff; }
+    .side a { color: #fff; text-decoration-color: rgba(255, 210, 63, 0.7); text-underline-offset: 2px; }
+    .side a:hover { color: #ffd23f; }
 
     h2 {
       display: flex;
@@ -276,24 +346,8 @@
     .photo-flip-back { transform: rotateY(180deg); }
     .photo-flip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .bio p { font-size: 1rem; margin-bottom: 1.2rem; }
+    .bio p { font-size: 1rem; margin-bottom: 1.4rem; }
 
-    .spec {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      border: 1px solid var(--border);
-      background: var(--card);
-      padding: 0.9rem 1rem;
-      display: grid;
-      grid-template-columns: max-content 1fr;
-      gap: 0.35rem 1.1rem;
-      margin-bottom: 1.3rem;
-    }
-    .spec dt { color: var(--blue-bright); }
-    .spec dt::after { content: ":"; color: #b3b9c6; }
-    .spec dd { color: var(--text); }
-    .spec dd a { color: var(--text); text-decoration-color: #c5cbe0; text-underline-offset: 2px; }
-    .spec dd a:hover { color: var(--blue); }
 
     .links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
     .btn {
@@ -351,7 +405,6 @@
       font-size: 0.86rem;
       color: var(--muted);
     }
-    .entries.cv li { grid-template-columns: 96px 1fr; }
     .entries .doi {
       display: inline-block;
       margin-top: 0.25rem;
@@ -412,6 +465,10 @@
     .vogel-trigger { cursor: default; }
 
     /* ── Responsive ── */
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
+      .side { grid-column: 1; grid-row: auto; margin: 0 0 3rem; }
+    }
     @media (max-width: 680px) {
       nav { padding: 0 1rem; }
       nav ul { gap: 0.85rem; }
@@ -420,9 +477,7 @@
       nav .site-name .full { display: none; }
       .about-inner { grid-template-columns: 1fr; gap: 1.8rem; }
       .photo-flip { margin: 0 auto; }
-      .spec { grid-template-columns: 1fr; gap: 0 0; }
-      .spec dd { margin-bottom: 0.45rem; }
-      .entries li, .entries.cv li { grid-template-columns: 1fr; gap: 0.15rem; }
+      .entries li { grid-template-columns: 1fr; gap: 0.15rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -456,6 +511,8 @@
   </div>
 </header>
 
+<div class="layout">
+
 <!-- ── About ── -->
 <section id="about">
   <h2><span class="num">01</span> about</h2>
@@ -474,14 +531,6 @@
       <p>
         Eva-Maria Vogel is a doctoral researcher whose work explores the societal impact of political social media influencers on youth political engagement across platforms. Working with social media data from the United States, Germany, and South Africa, she uses computational methods to examine how digital influencers shape political communication and mobilization. With a background in political psychology and science communication, her research sits at the intersection of technology, credibility, and public discourse.
       </p>
-      <dl class="spec">
-        <dt>position</dt>
-        <dd>PhD Candidate, <a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a>, IKMZ, University of Zurich</dd>
-        <dt>project</dt>
-        <dd><a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a> (SNSF, PI Frank Esser)</dd>
-        <dt>supervisors</dt>
-        <dd>Prof. Dr. Frank Esser · Prof. Dr. Anne Schulz</dd>
-      </dl>
       <div class="links">
         <a class="btn" href="mailto:eva-maria.vogel@uzh.ch"><span data-px="mail"></span>email</a>
         <a class="btn" href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research/team/eva-maria-vogel.html" target="_blank" rel="noopener"><span data-px="uni"></span>uzh profile</a>
@@ -491,6 +540,80 @@
     </div>
   </div>
 </section>
+
+<!-- ── CV sidebar ── -->
+<aside class="side" id="cv" aria-label="Curriculum vitae">
+  <div class="side-bar"><span class="dots"><i></i><i></i><i></i></span><span>~/cv</span></div>
+  <div class="side-body">
+    <p class="side-label"><span data-px="case" data-color="#ffd23f"></span>positions &amp; projects</p>
+    <ul class="side-list">
+      <li>
+        <span class="when">2025&ndash;now</span>
+        <div>
+          <span class="title">PhD Candidate and Research &amp; Teaching Assistant</span>
+          <span class="meta"><a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a>, Department of Communication and Media Research (IKMZ), University of Zurich</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2025&ndash;now</span>
+        <div>
+          <span class="title">Researcher, SNSF project <a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a></span>
+          <span class="meta">Swiss National Science Foundation, grant 10001835 (2024&ndash;2028) &middot; PI: Prof. Dr. Frank Esser</span>
+        </div>
+      </li>
+    </ul>
+
+    <p class="side-label"><span data-px="cap" data-color="#ffd23f"></span>education</p>
+    <ul class="side-list">
+      <li>
+        <span class="when">2025&ndash;now</span>
+        <div>
+          <span class="title">PhD in Communication and Media Research</span>
+          <span class="meta">University of Zurich &middot; Supervisors: Prof. Dr. Frank Esser, Prof. Dr. Anne Schulz</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2026&ndash;now</span>
+        <div>
+          <span class="title"><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a></span>
+          <span class="meta">Digital Society Initiative, University of Zurich &middot; interdisciplinary doctoral curriculum</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2023&ndash;2025</span>
+        <div>
+          <span class="title">M.Sc. Research Master Psychology</span>
+          <span class="meta">University of Amsterdam</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2020&ndash;2023</span>
+        <div>
+          <span class="title">B.Sc. Politics, Psychology, Law and Economics (Hons.)</span>
+          <span class="meta">University of Amsterdam</span>
+        </div>
+      </li>
+    </ul>
+
+    <p class="side-label"><span data-px="pen" data-color="#ffd23f"></span>service &amp; memberships</p>
+    <ul class="side-list">
+      <li>
+        <span class="when">2026&ndash;now</span>
+        <div>
+          <span class="title">Editorial Board, <a href="https://www.hope.uzh.ch/doca/" target="_blank" rel="noopener">DOCA: Database of Variables for Content Analysis</a></span>
+          <span class="meta">Open-access, peer-reviewed database of content-analysis variables</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">member</span>
+        <div>
+          <span class="title"><a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Community Digital Publics</a></span>
+          <span class="meta">Digital Society Initiative, University of Zurich</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</aside>
 
 <!-- ── Research ── -->
 <section id="research">
@@ -651,82 +774,9 @@
   </ul>
 </section>
 
-<!-- ── CV ── -->
-<section id="cv">
-  <h2><span class="num">04</span> cv</h2>
-
-  <p class="label"><span data-px="case" data-color="#5d6474"></span>positions &amp; projects</p>
-  <ul class="entries cv">
-    <li>
-      <span class="when">2025&ndash;now</span>
-      <div>
-        <span class="title">PhD Candidate and Research &amp; Teaching Assistant</span>
-        <span class="meta"><a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a>, Department of Communication and Media Research (IKMZ), University of Zurich</span>
-      </div>
-    </li>
-    <li>
-      <span class="when">2025&ndash;now</span>
-      <div>
-        <span class="title">Researcher, SNSF project <a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a></span>
-        <span class="meta">Swiss National Science Foundation, grant 10001835 (2024&ndash;2028) &middot; PI: Prof. Dr. Frank Esser</span>
-      </div>
-    </li>
-  </ul>
-
-  <p class="label"><span data-px="cap" data-color="#5d6474"></span>education</p>
-  <ul class="entries cv">
-    <li>
-      <span class="when">2025&ndash;now</span>
-      <div>
-        <span class="title">PhD in Communication and Media Research</span>
-        <span class="meta">University of Zurich &middot; Supervisors: Prof. Dr. Frank Esser, Prof. Dr. Anne Schulz</span>
-      </div>
-    </li>
-    <li>
-      <span class="when">2026&ndash;now</span>
-      <div>
-        <span class="title"><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a></span>
-        <span class="meta">Digital Society Initiative, University of Zurich &middot; interdisciplinary doctoral curriculum</span>
-      </div>
-    </li>
-    <li>
-      <span class="when">2023&ndash;2025</span>
-      <div>
-        <span class="title">M.Sc. Research Master Psychology</span>
-        <span class="meta">University of Amsterdam</span>
-      </div>
-    </li>
-    <li>
-      <span class="when">2020&ndash;2023</span>
-      <div>
-        <span class="title">B.Sc. Politics, Psychology, Law and Economics (Hons.)</span>
-        <span class="meta">University of Amsterdam</span>
-      </div>
-    </li>
-  </ul>
-
-  <p class="label"><span data-px="pen" data-color="#5d6474"></span>service &amp; memberships</p>
-  <ul class="entries cv">
-    <li>
-      <span class="when">2026&ndash;now</span>
-      <div>
-        <span class="title">Editorial Board, <a href="https://www.hope.uzh.ch/doca/" target="_blank" rel="noopener">DOCA: Database of Variables for Content Analysis</a></span>
-        <span class="meta">Open-access, peer-reviewed database of content-analysis variables</span>
-      </div>
-    </li>
-    <li>
-      <span class="when">member</span>
-      <div>
-        <span class="title"><a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Community Digital Publics</a></span>
-        <span class="meta">Digital Society Initiative, University of Zurich</span>
-      </div>
-    </li>
-  </ul>
-</section>
-
 <!-- ── Resources ── -->
 <section id="resources">
-  <h2><span class="num">05</span> resources</h2>
+  <h2><span class="num">04</span> resources</h2>
   <div class="cards">
     <a class="card" href="https://emvogel.com/comptext2026/" target="_blank" rel="noopener">
       <div class="card-head"><span class="card-kind"><span data-px="screen" data-color="#3d63ff"></span>slides</span><span data-px="arrow" data-color="#5d6474" data-scale="2"></span></div>
@@ -750,6 +800,8 @@
     </a>
   </div>
 </section>
+
+</div>
 
 <footer>
   <div class="sig">Eva-Maria Vogel</div>
