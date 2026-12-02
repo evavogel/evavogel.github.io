@@ -40,6 +40,11 @@
         "@type": "Organization",
         "name": "DSI Community Digital Publics",
         "url": "https://digitalpublics.dsi.uzh.ch/"
+      },
+      {
+        "@type": "Organization",
+        "name": "DOCA: Database of Variables for Content Analysis (Editorial Board)",
+        "url": "https://www.hope.uzh.ch/doca/"
       }
     ],
     "alumniOf": {
@@ -346,6 +351,7 @@
       font-size: 0.86rem;
       color: var(--muted);
     }
+    .entries.cv li { grid-template-columns: 96px 1fr; }
     .entries .doi {
       display: inline-block;
       margin-top: 0.25rem;
@@ -416,7 +422,7 @@
       .photo-flip { margin: 0 auto; }
       .spec { grid-template-columns: 1fr; gap: 0 0; }
       .spec dd { margin-bottom: 0.45rem; }
-      .entries li { grid-template-columns: 1fr; gap: 0.15rem; }
+      .entries li, .entries.cv li { grid-template-columns: 1fr; gap: 0.15rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -435,6 +441,7 @@
     <li><a href="#about">about</a></li>
     <li><a href="#research">research</a></li>
     <li><a href="#talks">talks</a></li>
+    <li><a href="#cv">cv</a></li>
     <li><a href="#resources">resources</a></li>
   </ul>
 </nav>
@@ -470,10 +477,8 @@
       <dl class="spec">
         <dt>position</dt>
         <dd>PhD Candidate, <a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a>, IKMZ, University of Zurich</dd>
-        <dt>program</dt>
-        <dd><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a>, Digital Society Initiative</dd>
-        <dt>community</dt>
-        <dd>Member, <a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Community Digital Publics</a></dd>
+        <dt>project</dt>
+        <dd><a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a> (SNSF, PI Frank Esser)</dd>
         <dt>supervisors</dt>
         <dd>Prof. Dr. Frank Esser · Prof. Dr. Anne Schulz</dd>
       </dl>
@@ -646,9 +651,82 @@
   </ul>
 </section>
 
+<!-- ── CV ── -->
+<section id="cv">
+  <h2><span class="num">04</span> cv</h2>
+
+  <p class="label"><span data-px="case" data-color="#5d6474"></span>positions &amp; projects</p>
+  <ul class="entries cv">
+    <li>
+      <span class="when">2025&ndash;now</span>
+      <div>
+        <span class="title">PhD Candidate and Research &amp; Teaching Assistant</span>
+        <span class="meta"><a href="https://www.ikmz.uzh.ch/en/research/divisions/international-and-comparative-media-research.html" target="_blank" rel="noopener">International &amp; Comparative Media Research</a>, Department of Communication and Media Research (IKMZ), University of Zurich</span>
+      </div>
+    </li>
+    <li>
+      <span class="when">2025&ndash;now</span>
+      <div>
+        <span class="title">Researcher, SNSF project <a href="https://data.snf.ch/grants/grant/10001835" target="_blank" rel="noopener">Political Social Media Influencers: An Empirical Investigation into Their Role and Influence on Youth Political Engagement</a></span>
+        <span class="meta">Swiss National Science Foundation, grant 10001835 (2024&ndash;2028) &middot; PI: Prof. Dr. Frank Esser</span>
+      </div>
+    </li>
+  </ul>
+
+  <p class="label"><span data-px="cap" data-color="#5d6474"></span>education</p>
+  <ul class="entries cv">
+    <li>
+      <span class="when">2025&ndash;now</span>
+      <div>
+        <span class="title">PhD in Communication and Media Research</span>
+        <span class="meta">University of Zurich &middot; Supervisors: Prof. Dr. Frank Esser, Prof. Dr. Anne Schulz</span>
+      </div>
+    </li>
+    <li>
+      <span class="when">2026&ndash;now</span>
+      <div>
+        <span class="title"><a href="https://www.dsi.uzh.ch/en/education/excellence-program/" target="_blank" rel="noopener">DSI Excellence Program</a></span>
+        <span class="meta">Digital Society Initiative, University of Zurich &middot; interdisciplinary doctoral curriculum</span>
+      </div>
+    </li>
+    <li>
+      <span class="when">2023&ndash;2025</span>
+      <div>
+        <span class="title">M.Sc. Research Master Psychology</span>
+        <span class="meta">University of Amsterdam</span>
+      </div>
+    </li>
+    <li>
+      <span class="when">2020&ndash;2023</span>
+      <div>
+        <span class="title">B.Sc. Politics, Psychology, Law and Economics (Hons.)</span>
+        <span class="meta">University of Amsterdam</span>
+      </div>
+    </li>
+  </ul>
+
+  <p class="label"><span data-px="pen" data-color="#5d6474"></span>service &amp; memberships</p>
+  <ul class="entries cv">
+    <li>
+      <span class="when">2026&ndash;now</span>
+      <div>
+        <span class="title">Editorial Board, <a href="https://www.hope.uzh.ch/doca/" target="_blank" rel="noopener">DOCA: Database of Variables for Content Analysis</a></span>
+        <span class="meta">Open-access, peer-reviewed database of content-analysis variables</span>
+      </div>
+    </li>
+    <li>
+      <span class="when">member</span>
+      <div>
+        <span class="title"><a href="https://digitalpublics.dsi.uzh.ch/" target="_blank" rel="noopener">DSI Community Digital Publics</a></span>
+        <span class="meta">Digital Society Initiative, University of Zurich</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
 <!-- ── Resources ── -->
 <section id="resources">
-  <h2><span class="num">04</span> resources</h2>
+  <h2><span class="num">05</span> resources</h2>
   <div class="cards">
     <a class="card" href="https://emvogel.com/comptext2026/" target="_blank" rel="noopener">
       <div class="card-head"><span class="card-kind"><span data-px="screen" data-color="#3d63ff"></span>slides</span><span data-px="arrow" data-color="#5d6474" data-scale="2"></span></div>
@@ -691,6 +769,8 @@
     doc:    ["#####...", "#...##..", "#...#.#.", "#...####", "#......#", "#.####.#", "#......#", "#.####.#", "#......#", "########"],
     screen: ["##########", "#........#", "#......#.#", "#...#..#.#", "#.#.#..#.#", "#.#.#.##.#", "##########", "....##....", "...####..."],
     mic:    ["..###..", ".#####.", ".#####.", ".#####.", "#.###.#", "#.....#", ".#####.", "...#...", "..###.."],
+    case:   ["...####...", "..#....#..", "##########", "#........#", "#...##...#", "##########", "#........#", "##########"],
+    pen:    ["......##", ".....###", "....###.", "...###..", "..###...", ".###....", "##......", "#......."],
     arrow:  ["..#####", ".....##", "....#.#", "...#..#", "..#....", ".#.....", "#......"]
   };
   document.querySelectorAll("[data-px]").forEach(function (el) {
